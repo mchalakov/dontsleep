@@ -135,6 +135,21 @@ export function Slideshow({
   }, []);
 
   useEffect(() => {
+    if (!ready || !fullscreen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== " " && event.key !== "Enter") return;
+      if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.target instanceof Element && event.target.closest("button")) return;
+      if (!document.fullscreenElement) return;
+      event.preventDefault();
+      showControls();
+      void document.exitFullscreen().catch(() => undefined);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [ready, fullscreen, showControls]);
+
+  useEffect(() => {
     hideTimer.current = window.setTimeout(() => setControlsVisible(false), 3_500);
     return () => {
       if (hideTimer.current !== null) window.clearTimeout(hideTimer.current);

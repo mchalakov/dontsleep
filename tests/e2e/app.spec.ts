@@ -11,7 +11,6 @@ async function mockWakeLock(page: import("@playwright/test").Page, reject = fals
       configurable: true,
       value: { request: async () => { if (shouldReject) throw new Error("Wake lock denied for test"); return new Sentinel(); } }
     });
-    Object.defineProperty(HTMLElement.prototype, "requestFullscreen", { configurable: true, value: async () => undefined });
   }, reject);
 }
 
@@ -38,6 +37,26 @@ test("blocks the protected session when wake lock fails", async ({ page }) => {
   await page.getByRole("button", { name: "Start" }).click();
   await expect(page.getByText("Wake lock denied for test")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Don’t Sleep" })).toBeVisible();
+});
+
+test("Space and Enter leave fullscreen and keep the display session running", async ({ page }) => {
+  await mockWakeLock(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Start" }).click();
+  const isFullscreen = () => page.evaluate(() => Boolean(document.fullscreenElement));
+  const enterFullscreen = page.getByRole("button", { name: "Enter fullscreen" });
+
+  for (const key of ["Space", "Enter"]) {
+    await expect.poll(isFullscreen).toBe(true);
+    await page.keyboard.press(key);
+    await expect.poll(isFullscreen).toBe(false);
+    await expect(page.getByText("Wake lock active")).toBeVisible();
+    await enterFullscreen.click();
+  }
+
+  await expect.poll(isFullscreen).toBe(true);
+  await page.getByRole("button", { name: "Stop" }).press("Enter");
+  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
 });
 
 test("imports a private photo and remembers it after reload", async ({ page }) => {
@@ -72,13 +91,12 @@ test("shows the manual display path when Window Management is unavailable", asyn
 
 test("reloads the cached launcher while offline", async ({ page, context }) => {
   await page.goto("/");
-  await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.reload();
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await expect(page.getByText("Ready for offline use")).toBeVisible();
   await context.setOffline(true);
   try {
     await page.reload({ waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { name: "Don’t Sleep" })).toBeVisible();
+    await expect(page.getByText("Ready for offline use")).toBeVisible();
   } finally {
     await context.setOffline(false);
   }

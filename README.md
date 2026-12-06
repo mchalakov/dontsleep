@@ -7,11 +7,17 @@ Don’t Sleep is a browser-only PWA that holds a screen wake lock while a visibl
 - Requests the standards-based `screen` wake lock only while the display session is visible.
 - Provides Picture, Clock, and Text plugins with burn-in-conscious motion.
 - Stores personal pictures and custom messages only in IndexedDB on the current browser profile.
-- Keeps the application shell available offline.
+- Reopens offline with your pictures, messages, and settings.
 - Coordinates varied plugin content across display windows through `BroadcastChannel`.
 - Uses Chromium Window Management for enhanced multi-display placement and offers a manual fallback elsewhere.
 
 This reduces static-pixel exposure but cannot guarantee prevention of LCD image retention or OLED burn-in. It is also not an OS-level background sleep inhibitor: closing or hiding every display window removes the browser’s protection.
+
+## Offline use
+
+Open the production app once while online and wait for **Ready for offline use** beside **Start**. You can then disconnect, close the tab, and reopen the same address in the same browser profile. Installing the app is optional. You can start a display session, open another display, and add pictures or messages while offline.
+
+Clearing site data removes the offline copy and your saved content. Open the app online again to cache a fresh copy.
 
 ## Local development
 
@@ -34,6 +40,8 @@ npm run test:e2e
 In Chrome or Edge, choose **Detect connected displays**, approve window-management access, select the displays, and press **Start**. Secondary windows request their own wake lock and ask for a click if fullscreen activation is still required.
 
 In browsers without Window Management, start normally, reveal the controls by moving the pointer, choose **Open another display**, move that window to the other monitor, and activate fullscreen there.
+
+Press **Space** or **Enter** on the display to leave fullscreen and keep the session running. When a button has keyboard focus, either key activates it. Choose **Stop** to end the session across all displays.
 
 ## Privacy and deployment
 

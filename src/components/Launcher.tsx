@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import {
   clearPhotos,
   getStorageEstimate,
@@ -45,7 +45,18 @@ function bytesLabel(bytes?: number): string {
   return `${(bytes / 1024 / 1024).toFixed(bytes > 1024 * 1024 * 100 ? 0 : 1)} MB`;
 }
 
+function subscribeToOfflineReady(listener: () => void) {
+  navigator.serviceWorker?.addEventListener("controllerchange", listener);
+  return () => navigator.serviceWorker?.removeEventListener("controllerchange", listener);
+}
+
+function isOfflineReady() {
+  const workerUrl = new URL(`${import.meta.env.BASE_URL}sw.js`, window.location.href);
+  return import.meta.env.PROD && navigator.serviceWorker?.controller?.scriptURL === workerUrl.href;
+}
+
 export function Launcher({ installPrompt, onStart }: LauncherProps) {
+  const offlineReady = useSyncExternalStore(subscribeToOfflineReady, isOfflineReady);
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
   const [photos, setPhotos] = useState<StoredPhoto[]>([]);
   const [displays, setDisplays] = useState<DisplayChoice[]>([]);
@@ -361,7 +372,7 @@ export function Launcher({ installPrompt, onStart }: LauncherProps) {
       {(notice || error) && <div className={`launcher-notice ${error ? "is-error" : ""}`} role="status">{error ?? notice}</div>}
 
       <footer className="start-bar">
-        <div><strong>Ready for an indefinite session</strong><span>Stop manually whenever you return.</span></div>
+        <div><strong role="status">{offlineReady ? "Ready for offline use" : "Ready for an indefinite session"}</strong><span>Stop manually whenever you return.</span></div>
         <button className="start-button" disabled={!canStart || starting} onClick={() => void start()}>
           <span>{starting ? "Starting…" : "Start"}</span><span className="start-arrow">↗</span>
         </button>
