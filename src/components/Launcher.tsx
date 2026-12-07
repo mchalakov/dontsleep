@@ -377,7 +377,7 @@ export function Launcher({ installPrompt, onStart }: LauncherProps) {
           <span>{starting ? "Starting…" : "Start"}</span><span className="start-arrow">↗</span>
         </button>
       </footer>
-      <p className="burn-in-note">Motion and layout changes reduce static-pixel exposure, but cannot guarantee prevention of LCD image retention or OLED burn-in.</p>
+      <p className="burn-in-note">Motion and layout changes reduce static-pixel exposure, but cannot guarantee prevention of LCD image retention or OLED burn-in. <a href={`${import.meta.env.BASE_URL}about.html`} style={{ color: "inherit", textDecoration: "underline" }}>About Don’t Sleep</a>.</p>
     </main>
   );
 }

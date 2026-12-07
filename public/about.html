@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Don't Sleep keeps your screen awake with a moving fullscreen display designed to reduce burn-in risk. Runs in your browser, even offline.">
+  <title>Don't Sleep</title>
+  <link rel="icon" type="image/svg+xml" href="./app-mark.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b12;
+      --text: #f5f8ff;
+      --muted: #a4acba;
+      --mint: #6cf5c8;
+      --line: #272d38;
+      --surface: #10141d;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.65; }
+    a { color: var(--mint); text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid var(--mint); outline-offset: 5px; border-radius: 2px; }
+    .wrap { width: min(760px, calc(100% - 48px)); margin-inline: auto; }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; font-weight: 650; }
+    .brand img { display: block; width: 34px; height: 34px; }
+    .nav > a:last-child { color: var(--muted); font-size: 14px; }
+    header { padding-block: 70px 46px; }
+    h1 { font-size: clamp(48px, 9vw, 82px); font-weight: 650; line-height: 1.04; letter-spacing: -.065em; margin: 0 0 18px; }
+    h2 { font-size: 25px; font-weight: 620; line-height: 1.3; letter-spacing: -.035em; margin: 0 0 14px; }
+    p { margin: 0 0 16px; }
+    .intro { font-size: clamp(18px, 2.8vw, 22px); max-width: 620px; line-height: 1.5; color: var(--muted); }
+    .actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 26px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 10px 19px; background: var(--mint); color: #09251d; font-weight: 700; border-radius: 7px; text-decoration: none; }
+    .button:hover { background: #a0ffdf; }
+    .secondary { color: var(--muted); font-size: 14px; }
+    section { padding-block: 32px; border-top: 1px solid var(--line); }
+    section p { color: var(--muted); max-width: 680px; }
+    section p:last-child { margin-bottom: 0; }
+    .screen { position: relative; display: grid; place-items: center; aspect-ratio: 16/8; background: #040509; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 24px 0 0; }
+    .clock { font-size: clamp(30px, 7vw, 62px); font-weight: 500; letter-spacing: -.06em; line-height: 1; color: #b7c5d5; font-variant-numeric: tabular-nums; transform: translate(-12%, -14%); }
+    .clock small { color: #637588; font-size: .37em; margin-left: .13em; }
+    .screen-caption { position: absolute; bottom: 14px; left: 16px; font-size: 11px; color: #929bac; letter-spacing: .04em; }
+    figure { margin: 0; }
+    figcaption { font-size: 12px; color: var(--muted); margin-top: 7px; }
+    ol { color: var(--muted); padding-left: 22px; margin: 0 0 20px; }
+    li { padding-left: 4px; margin-bottom: 8px; }
+    strong { color: var(--text); font-weight: 650; }
+    .note { font-size: 14px; }
+    footer { border-top: 1px solid var(--line); padding-block: 22px 40px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--muted); }
+    @media (max-width: 520px) { .wrap { width: calc(100% - 36px); } header { padding-block: 44px 32px; } section { padding-block: 26px; } .screen { aspect-ratio: 16/10; } }
+  </style>
+</head>
+<body>
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="./"><img src="./app-mark.svg" alt="" width="34" height="34">Don't Sleep</a>
+    <a href="https://github.com/mchalakov/dontsleep">GitHub</a>
+  </nav>
+  <main class="wrap">
+    <header>
+      <h1>Don't Sleep.</h1>
+      <p class="intro">A little browser app that keeps your screen awake while something is running on your computer, with a fullscreen display designed to reduce burn-in risk.</p>
+      <div class="actions">
+        <a class="button" href="./">Open the app</a>
+        <a class="secondary" href="#install">How to install</a>
+      </div>
+    </header>
+    <section aria-labelledby="why">
+      <h2 id="why">Why I made it</h2>
+      <p>I sometimes leave Codex or Claude Code running while I get on with something else. Having the computer go to sleep in the middle of a task is a bit annoying. Leaving the same thing on the screen for hours isn't great either, especially with an OLED.</p>
+      <p>It's a familiar problem on work computers too, where device management software can lock the screen after a period of inactivity, even while a task is running. Don't Sleep can help with ordinary display sleep wherever browser wake locks are allowed. Mandatory employer lock policies may still apply, so check with your IT team before using it on a managed device.</p>
+    </section>
+    <section aria-labelledby="display">
+      <h2 id="display">Burn-in protection</h2>
+      <p>The clock changes position, pictures move and text appears in different parts of the display. Content rotates during the session, so fewer pixels stay static for extended periods.</p>
+      <figure>
+        <div class="screen" aria-hidden="true"><div class="clock">23:48<small>06</small></div><span class="screen-caption">Clock mode</span></div>
+        <figcaption>Illustration of the fullscreen clock display.</figcaption>
+      </figure>
+      <p class="note" style="margin-top:16px">This is intended to reduce the risk of OLED burn-in and LCD image retention. It cannot guarantee that either will never happen. Let your screen rest when you don't need it awake.</p>
+    </section>
+    <section id="install" aria-labelledby="install-title">
+      <h2 id="install-title">How to use it</h2>
+      <ol>
+        <li><a href="./">Open Don't Sleep</a> in your browser.</li>
+        <li>Choose Clock, Pictures or Text, and select your displays if needed.</li>
+        <li>Press <strong>Start</strong> and keep the fullscreen display visible. Check that the wake lock is active.</li>
+      </ol>
+      <p>If you'd rather have a separate app window, use <strong>Install app</strong> when the browser offers it, or the install option in the browser menu. Installation is optional.</p>
+      <p>Wait for <strong>Ready for offline use</strong> before going offline for the first time. Chrome and Edge also support automatic multi-display detection; other browsers can use separate windows.</p>
+      <p class="note">Don't Sleep uses the browser's Screen Wake Lock API. Closing or hiding all display windows removes that protection. It cannot override operating-system sleep, mandatory security locks or browser restrictions.</p>
+    </section>
+    <section aria-labelledby="privacy">
+      <h2 id="privacy">Where your stuff goes</h2>
+      <p>Pictures, messages and settings stay in your browser. There's no account, server upload or analytics. Clearing the site's browser data removes them and the offline copy.</p>
+      <p>The source is public on <a href="https://github.com/mchalakov/dontsleep">GitHub</a>. If something isn't working, you can <a href="https://github.com/mchalakov/dontsleep/issues">open an issue</a>.</p>
+    </section>
+  </main>
+  <footer class="wrap"><span>Made by <a href="https://github.com/mchalakov">Manol Chalakov</a>.</span><a href="./">Open Don't Sleep</a></footer>
+</body>
+</html>
