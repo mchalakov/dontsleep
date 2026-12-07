@@ -4,7 +4,7 @@
 
 I sometimes leave Codex or Claude Code running while I get on with something else. Having the computer go to sleep in the middle of a task is a bit annoying. Leaving the same thing on the screen for hours isn't great either, especially with an OLED.
 
-Don't Sleep is a browser-only PWA that holds a screen wake lock while a visible, animated fullscreen display runs. It can help with ordinary display sleep on personal and managed work computers where browser wake locks are permitted. Employer-enforced inactivity locks and other security policies may still apply; check with your IT team before use on a managed device.
+Don't Sleep is a browser-only PWA that holds a screen wake lock while a visible, animated fullscreen display runs. It can prevent display sleep and automatic inactivity-based screen locking where supported, including on some managed work computers. Compatibility depends on the operating system, browser and company security policies; check with your IT team before use on a managed device.
 
 ## Getting started
 
